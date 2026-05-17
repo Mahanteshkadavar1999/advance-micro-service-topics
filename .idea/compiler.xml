@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Gradle Imported" enabled="true">
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$PROJECT_DIR$/../../company projects/Projects/practice3/practice3/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.32/17d46b3e205515e1e8efd3ee4d57ce8018914163/lombok-1.18.32.jar" />
+        </processorPath>
+        <module name="repayment-service.main" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="apigateway" target="21" />
+      <module name="apigateway.main" target="21" />
+      <module name="apigateway.test" target="21" />
+      <module name="kyc" target="21" />
+      <module name="kyc.main" target="21" />
+      <module name="kyc.test" target="21" />
+      <module name="loan" target="21" />
+      <module name="loan.main" target="21" />
+      <module name="loan.test" target="21" />
+      <module name="profiling" target="21" />
+      <module name="profiling.main" target="21" />
+      <module name="profiling.test" target="21" />
+      <module name="repayment" target="21" />
+      <module name="repayment.main" target="21" />
+      <module name="repayment.test" target="21" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

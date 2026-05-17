@@ -1,0 +1,81 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**
+          filters:
+            - name: RequestRateLimiter
+              args:
+                redis-rate-limiter.replenishRate: 10
+                redis-rate-limiter.burstCapacity: 20
+
+        - id: profiling-service
+          uri: lb://profiling-service
+          predicates:
+            - Path=/api/v1/profile/**
+          filters:
+            - AuthFilter
+
+        - id: kyc-service
+          uri: lb://kyc-service
+          predicates:
+            - Path=/api/v1/kyc/**
+          filters:
+            - AuthFilter
+
+        - id: loan-onboarding-service
+          uri: lb://loan-onboarding-service
+          predicates:
+            - Path=/api/v1/loan/**
+          filters:
+            - AuthFilter
+
+        - id: repayment-service
+          uri: lb://repayment-service
+          predicates:
+            - Path=/api/v1/repayment/**
+          filters:
+            - AuthFilter
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: 5367566B59703373367639792F423F4528482B4D6251655468576D5A71347437
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      enabled: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.loan.gateway: DEBUG
